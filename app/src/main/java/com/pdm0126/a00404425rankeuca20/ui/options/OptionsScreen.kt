@@ -1,6 +1,5 @@
 package com.pdm0126.a00404425rankeuca20.ui.options
 
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,9 +7,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DeleteOutline
@@ -33,14 +34,22 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
+import coil3.compose.AsyncImage
+
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OptionsScreen(
-    viewModel: OptionsViewModel = viewModel(factory = OptionsViewModel.Factory)
+    questionId: Int,
+    viewModel: OptionsViewModel = viewModel(
+        factory = OptionsViewModel.provideFactory(questionId)
+    )
 ) {
     val options by viewModel.options.collectAsStateWithLifecycle()
     var showSheet by rememberSaveable { mutableStateOf(false) }
@@ -102,6 +111,17 @@ fun OptionsScreen(
                     items(items = options, key = { it.id }) { option ->
                         ElevatedCard {
                             ListItem(
+                                leadingContent = {
+                                    // Renderiza de forma asíncrona la imagen usando la URL de internet
+                                    AsyncImage(
+                                        model = option.imageUrl,
+                                        contentDescription = "Imagen de ${option.name}",
+                                        modifier = Modifier
+                                            .size(56.dp)
+                                            .clip(RoundedCornerShape(8.dp)),
+                                        contentScale = ContentScale.Crop
+                                    )
+                                },
                                 headlineContent = {
                                     Text(
                                         text = option.name,
@@ -109,10 +129,12 @@ fun OptionsScreen(
                                     )
                                 },
                                 supportingContent = {
+                                    // Dejamos la URL más compacta abajo por si quieres seguir viéndola de referencia
                                     Text(
                                         text = option.imageUrl,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1
                                     )
                                 },
                                 trailingContent = {

@@ -14,11 +14,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class OptionsViewModel(
-    private val optionRepository: OptionRepository
+    private val optionRepository: OptionRepository,
+    private val questionId: Int
 ) : ViewModel() {
 
     val options: StateFlow<List<Option>> =
-        optionRepository.getOptions()
+        optionRepository.getOptions(questionId)
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5000),
@@ -27,12 +28,7 @@ class OptionsViewModel(
 
     fun addOption(name: String, imageUrl: String) {
         viewModelScope.launch {
-            optionRepository.addOption(
-                Option(
-                    name = name,
-                    imageUrl = imageUrl
-                )
-            )
+            optionRepository.addOption(name, imageUrl, questionId)
         }
     }
 
@@ -43,13 +39,11 @@ class OptionsViewModel(
     }
 
     companion object {
-        val Factory = viewModelFactory {
+        fun provideFactory(questionId: Int) = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as Rankeuca20Application
 
-                OptionsViewModel(
-                    app.appProvider.provideOptionRepository()
-                )
+                OptionsViewModel(app.appProvider.provideOptionRepository(), questionId)
             }
         }
     }

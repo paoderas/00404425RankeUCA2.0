@@ -5,14 +5,17 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.pdm0126.a00404425rankeuca20.data.database.dao.OptionDao
+import com.pdm0126.a00404425rankeuca20.data.database.dao.QuestionDao
 import com.pdm0126.a00404425rankeuca20.data.database.entities.OptionEntity
-
+import com.pdm0126.a00404425rankeuca20.data.database.entities.QuestionEntity
 @Database(
-    entities = [OptionEntity::class],
-    version = 1,
+    entities = [QuestionEntity::class, OptionEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun questionDao(): QuestionDao
 
     abstract fun optionDao(): OptionDao
 

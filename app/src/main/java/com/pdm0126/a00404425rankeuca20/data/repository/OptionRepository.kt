@@ -5,24 +5,8 @@ import com.pdm0126.a00404425rankeuca20.data.database.entities.OptionEntity
 import com.pdm0126.a00404425rankeuca20.data.model.Option
 import kotlinx.coroutines.flow.Flow
 
-fun OptionEntity.toModel(): Option {
-    return Option(
-        id = id,
-        name = name,
-        imageUrl = imageUrl
-    )
-}
-
-fun Option.toEntity(): OptionEntity {
-    return OptionEntity(
-        id = id,
-        name = name,
-        imageUrl = imageUrl
-    )
-}
-
 interface OptionRepository {
-    fun getOptions(): Flow<List<Option>>
-    suspend fun addOption(option: Option)
+    fun getOptions(questionId: Int): Flow<List<Option>>
+    suspend fun addOption(name: String, imageUrl: String, questionId: Int)
     suspend fun deleteOption(option: Option)
 }
