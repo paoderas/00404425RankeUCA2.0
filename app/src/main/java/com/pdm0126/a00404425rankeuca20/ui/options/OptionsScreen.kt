@@ -39,9 +39,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-
 import coil3.compose.AsyncImage
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,15 +110,24 @@ fun OptionsScreen(
                         ElevatedCard {
                             ListItem(
                                 leadingContent = {
-                                    // Renderiza de forma asíncrona la imagen usando la URL de internet
-                                    AsyncImage(
-                                        model = option.imageUrl,
-                                        contentDescription = "Imagen de ${option.name}",
-                                        modifier = Modifier
-                                            .size(56.dp)
-                                            .clip(RoundedCornerShape(8.dp)),
-                                        contentScale = ContentScale.Crop
-                                    )
+
+                                    if (!option.imageUrl.isNullOrBlank()) {
+                                        AsyncImage(
+                                            model = option.imageUrl,
+                                            contentDescription = "Imagen de ${option.name}",
+                                            modifier = Modifier
+                                                .size(56.dp)
+                                                .clip(RoundedCornerShape(8.dp)),
+                                            contentScale = ContentScale.Crop
+                                        )
+                                    } else {
+                                        Icon(
+                                            imageVector = Icons.Default.Inbox,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(40.dp),
+                                            tint = MaterialTheme.colorScheme.outlineVariant
+                                        )
+                                    }
                                 },
                                 headlineContent = {
                                     Text(
@@ -129,13 +136,14 @@ fun OptionsScreen(
                                     )
                                 },
                                 supportingContent = {
-                                    // Dejamos la URL más compacta abajo por si quieres seguir viéndola de referencia
-                                    Text(
-                                        text = option.imageUrl,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1
-                                    )
+                                    if (!option.imageUrl.isNullOrBlank()) {
+                                        Text(
+                                            text = option.imageUrl,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1
+                                        )
+                                    }
                                 },
                                 trailingContent = {
                                     IconButton(onClick = { viewModel.deleteOption(option) }) {

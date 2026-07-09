@@ -10,7 +10,7 @@ import com.pdm0126.a00404425rankeuca20.data.database.entities.OptionEntity
 import com.pdm0126.a00404425rankeuca20.data.database.entities.QuestionEntity
 @Database(
     entities = [QuestionEntity::class, OptionEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

@@ -19,12 +19,11 @@ import com.pdm0126.a00404425rankeuca20.data.model.Option
     indices = [Index("questionId")]
 )
 data class OptionEntity(
-    @PrimaryKey(autoGenerate = true)
-    val id: Int = 0,
+    @PrimaryKey
+    val id: Int,
     val name: String,
     val imageUrl: String,
     val questionId: Int,
-
 )
 
 fun OptionEntity.toModel(): Option {
@@ -33,7 +32,5 @@ fun OptionEntity.toModel(): Option {
         name = name,
         imageUrl = imageUrl,
         questionId = questionId,
-
     )
 }
-
